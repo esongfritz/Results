@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esong Ngidie Teddy — Academic Transcript</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0d1117;
+      --paper: #f8f5ef;
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --muted: #6b6560;
+      --border: #ddd8d0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── TOP STRIPE ── */
+    .stripe {
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, #e8c87a 50%, var(--gold) 100%);
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 64px 32px 40px;
+      max-width: 860px;
+      margin: 0 auto;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .sub {
+      margin-top: 16px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: fadeDown 0.7s 0.1s ease both;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* ── META CARDS ── */
+    .meta {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .meta-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+
+    .meta-card .key {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .meta-card .val {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* ── TRANSCRIPT FRAME ── */
+    .transcript-wrap {
+      max-width: 860px;
+      margin: 0 auto 48px;
+      padding: 0 32px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .transcript-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+    }
+
+    .transcript-box img {
+      width: 100%;
+      display: block;
+      object-fit: contain;
+      max-height: 80vh;
+    }
+
+    /* Placeholder shown when no image */
+    .placeholder {
+      padding: 80px 32px;
+      text-align: center;
+      border: 2px dashed var(--gold-light);
+      border-radius: 10px;
+      margin: 4px;
+    }
+    .placeholder-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.4;
+    }
+    .placeholder p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .placeholder code {
+      background: #f0ece4;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* ── DOWNLOAD BUTTON ── */
+    .actions {
+      max-width: 860px;
+      margin: 0 auto 80px;
+      padding: 0 32px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .btn-primary:hover {
+      background: #1e2a38;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      header { padding: 40px 20px 28px; }
+      .meta, .transcript-wrap, .divider, .actions { padding: 0 20px; }
+      footer { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stripe"></div>
+
+  <header>
+    <p class="label">Academic Record · First Semester</p>
+    <h1>Esong Ngidie<br /><span>Teddy</span></h1>
+    <p class="sub">
+      HND Software Engineering &nbsp;·&nbsp; HIBMAT University Institute of Buea
+    </p>
+  </header>
+
+  <div class="divider"><div class="divider-dot"></div></div>
+
+  <div class="meta">
+    <div class="meta-card">
+      <div class="key">Programme</div>
+      <div class="val">HND Software Engineering</div>
+    </div>
+    <div class="meta-card">
+      <div class="key">Institution</div>
+      <div class="val">HUIB, Buea</div>
+    </div>
+    <div class="meta-card">
+      <div class="key">Semester</div>
+      <div class="val">First Semester</div>
+    </div>
+    <div class="meta-card">
+      <div class="key">Academic Year</div>
+      <div class="val">2025 / 2026</div>
+    </div>
+  </div>
+
+  <div class="transcript-wrap">
+    <div class="transcript-box">
+      <!--
+        ✅ HOW TO ADD YOUR TRANSCRIPT:
+        1. Save your transcript image as "transcript.jpg" (or .png)
+        2. Place it in the SAME folder as this index.html file
+        3. Replace the placeholder below with:
+           <img src="transcript.jpg" alt="Esong Ngidie Teddy — First Semester Transcript" />
+      -->
+      <div class="placeholder">
+        <div class="placeholder-icon">📄</div>
+        <p>
+          <img src="transcript.jpg" alt="Esong Ngidie Teddy — First Semester Transcript" />
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <!--
+      ✅ HOW TO ENABLE THE DOWNLOAD BUTTON:
+      Replace href="#" with href="transcript.jpg" once your image is added.
+    -->
+    <a href="transcript.jpg" class="btn btn-primary" download>
+      ⬇ Download Transcript
+    </a>
+    <a href="#" class="btn btn-outline" target="_blank">
+      ↗ View Full Size
+    </a>
+  </div>
+
+  <footer>
+    © 2026 Esong Ngidie Teddy &nbsp;·&nbsp; All rights reserved
+  </footer>
+
+</body>
+</html>
